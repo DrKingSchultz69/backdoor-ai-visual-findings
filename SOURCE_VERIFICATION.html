@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Backdoor AI source verification</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:40px auto;padding:0 20px;color:#17231f;background:#f5f5ef}h1,h2{line-height:1.2}a{color:#146c55}table{border-collapse:collapse;width:100%;background:white}th,td{border:1px solid #dce1d8;padding:10px;text-align:left;vertical-align:top}th{background:#eaf1e8}code{background:#eaf1e8;padding:2px 4px}li{margin:8px 0}</style></head><body><p><a href="index.html">← Visual findings</a> · <a href="source_verification.csv">53-row audit CSV</a></p><h1>Backdoor AI source verification</h1>
+<p><strong>Checked 11 December 2026.</strong> This audits every row of the existing 53-row <code>Job Source Database.csv</code>. The companion <code>source_verification.csv</code> gives a verdict and supporting URL for each row. The original database is retained as a record of the earlier REA research, not as a list of proven integrations.</p>
+<h2>What the evidence supports</h2>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Verdict</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backdoor uses public web research for candidate and company matching</td>
+<td><strong>Confirmed by Backdoor's current statements</strong></td>
+<td><a href="https://backdoorai.app/privacy">Privacy policy</a> says AI workflows research public sources and use web search and public company enrichment services; <a href="https://backdoorai.app/how-it-works">how it works</a> describes company matching from funding, launch and hiring news.</td>
+</tr>
+<tr>
+<td>Funding, launches and hiring news are discovery signals</td>
+<td><strong>Confirmed as source categories</strong></td>
+<td><a href="https://backdoorai.app/how-it-works">How it works</a>, <a href="https://backdoorai.app/changelog">October 18 changelog</a>. A signal is not proof of a current vacancy.</td>
+</tr>
+<tr>
+<td>Company careers pages and public founder posts can supply signals</td>
+<td><strong>Supported by company content; specific ingestion unproven</strong></td>
+<td><a href="https://backdoorai.app/blog/most-startup-jobs-are-never-posted">Founder article</a> recommends those pages and posts; the old dossier reports a careers-page signal in one run, but the raw run capture is absent.</td>
+</tr>
+<tr>
+<td>Y Combinator data appears in a curated Backdoor resource</td>
+<td><strong>Confirmed for that resource, unproven for live recommendations</strong></td>
+<td><a href="https://backdoorai.app/yc">Backdoor's YC list</a> shows batch codes, open roles and links. It does not reveal whether Backdoor uses a YC API, a mirror, manual curation or search results.</td>
+</tr>
+<tr>
+<td>US visa sponsorship records inform some searches</td>
+<td><strong>Confirmed as a category, exact dataset unproven</strong></td>
+<td><a href="https://backdoorai.app/changelog">v3.0.0 changelog</a> says searches for international students start from US visa sponsorship records. <a href="https://www.dol.gov/agencies/eta/foreign-labor/performance">US DOL disclosure data</a> is a plausible source, but the company does not name DOL.</td>
+</tr>
+<tr>
+<td>Composio, Razorpay and Dodo Payments</td>
+<td><strong>Named by Backdoor, outside the job-source question</strong></td>
+<td><a href="https://backdoorai.app/privacy">Privacy policy</a>.</td>
+</tr>
+<tr>
+<td>Specific search, job board, funding, contact or AI API vendors</td>
+<td><strong>Unverified</strong></td>
+<td>Neither the current public pages nor the retained local evidence identifies the provider behind server-side calls.</td>
+</tr>
+</tbody>
+</table>
+<h2>Corrections to the earlier research</h2>
+<ol>
+<li><strong>The original confidence percentages are analyst estimates, not measured probabilities.</strong> A 95% score for DOL or a 55% score for Greenhouse should not be read as verification of a Backdoor integration. The audit uses evidence classes instead.</li>
+<li><strong>The primary run evidence is missing locally.</strong> The Word dossier cites <code>raw/run_primary.json</code>, <code>raw/matchapi_health.json</code>, 23 JavaScript chunks and page snapshots, but this workspace only has the dossier, CSV, XLSX and visual HTML. We cannot independently replay its 44-company run or trace the seven matches to source URLs. The previous run is one profile, not the requested six-profile/50-recommendation sample.</li>
+<li><strong>A past search-engine snapshot of <code>/list</code> names YC, Product Hunt, TechCrunch, Crunchbase, Wellfound, GitHub, funding news and careers pages.</strong> The <a href="https://backdoorai.app/list">current <code>/list</code> page</a> no longer contains that sentence. Treat the old snapshot as a historical marketing claim; it does not prove direct API integrations. The earlier dossier's blanket statement that Wellfound appears <em>only</em> as a competitor is therefore too strong.</li>
+<li><strong>The site has changed since the dossier.</strong> A live read on 11 December returned <code>Server: Vercel</code>; the <a href="https://match-api.backdoorai.app/health">matching API health route</a> returned <code>ok: true</code> and the seven migration filenames cited by the dossier, with a different version ID. <a href="https://backdoorai.app/how-it-works">How it works</a> now says three follow-ups at 3, 4 and 5 days, while the older dossier says two at days 4 and 8. Treat feature and pricing snapshots as dated.</li>
+<li><strong>The claim that run payloads are readable without authentication was not re-tested.</strong> The dossier records one authorized run, but its raw payload is absent and the audit did not request any candidate's UUID. This is a historical report, not a current security finding.</li>
+</ol>
+<h2>API availability is a separate question</h2>
+<p>Official documentation confirms public company-scoped postings from <a href="https://github.com/lever/postings-api">Lever</a>, <a href="https://developers.ashbyhq.com/docs/public-job-posting-api">Ashby</a> and <a href="https://developers.smartrecruiters.com/docs/endpoints">SmartRecruiters</a>. These are viable clean-room inputs, but no evidence connects them to Backdoor's backend. <a href="https://api.producthunt.com/v2/docs">Product Hunt's API</a> requires a token and says commercial use needs permission. <a href="https://workable.readme.io/reference/jobs">Workable's account jobs API</a> requires an authorized <code>r_jobs</code> scope; the original CSV's public API description is too broad. <a href="https://hn.algolia.com/api">HN Algolia</a> is available, but a blog mention of Hacker News does not prove API use. <a href="https://www.dol.gov/agencies/eta/foreign-labor/performance">US DOL files</a> are quarterly/annual disclosures, not live hiring status.</p>
+<h2>Method and limits</h2>
+<ul>
+<li>Reviewed all 53 CSV rows against the dossier's stated evidence, current Backdoor pages and selected official provider documentation.</li>
+<li>Rechecked only non-sensitive public endpoints: homepage headers, <code>/health</code>, and <code>/api/free-matches/backend</code>. No new match run, account access, contact enrichment or email sending occurred.</li>
+<li>Rows for named vendors usually remain <strong>unverified</strong>, even where the vendor API exists. A search result, company signal or compatible endpoint does not identify the upstream provider.</li>
+<li>The CSV groups duplicate entries (for example Greenhouse and Greenhouse job board API) without counting them as independent evidence.</li>
+</ul>
+<p><strong>Practical conclusion:</strong> Backdoor's public statements support a web-research workflow using funding, launch, hiring, careers and visa signals. They do not identify a specific search engine, ATS feed, startup database or enrichment vendor. Obtain the original raw run capture or conduct fresh authorized multi-profile tests before attributing recommendations to individual providers.</p></body></html>
